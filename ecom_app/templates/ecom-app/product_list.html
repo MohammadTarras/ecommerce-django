@@ -1,0 +1,42 @@
+
+<!-- product_list.html - Place in templates/ecom-app/product_list.html -->
+{% extends 'ecom-app/base.html' %}
+
+{% block title %}Products{% endblock %}
+
+{% block content %}
+<h1 style="font-size: 2rem; margin-bottom: 1.5rem;">Our Products</h1>
+
+<div style="display: flex; gap: 2rem; margin-bottom: 2rem;">
+    <input 
+        type="text" 
+        id="search-input" 
+        placeholder="Search products..."
+        style="width: 400px; padding: 12px 16px; font-size: 1.1rem;"
+    >
+</div>
+
+<div id="product-results">
+    {% include "ecom-app/partials/product_grid.html" %}
+</div>
+
+
+<script>
+
+    
+const input = document.getElementById("search-input");
+const results = document.getElementById("product-results");
+
+input.addEventListener("keyup", () => {
+    const query = input.value;
+
+    fetch(`/live-search/?q=${encodeURIComponent(query)}`)
+        .then(response => response.text())
+        .then(html => {
+            results.innerHTML = html;
+        });
+});
+</script>
+{% endblock %}
+
+

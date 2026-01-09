@@ -1,0 +1,61 @@
+
+<!-- cart.html - Place in templates/ecom-app/cart.html -->
+{% extends 'ecom-app/base.html' %}
+
+{% block title %}ecom-appping Cart{% endblock %}
+
+{% block content %}
+<h1 style="font-size: 2rem; margin-bottom: 1.5rem;">ecom-appping Cart</h1>
+
+{% if cart.items.all %}
+<table style="width: 100%; border-collapse: collapse; margin: 2rem 0;">
+    <thead>
+        <tr style="background: #ecf0f1;">
+            <th style="padding: 1rem; text-align: left;">Product</th>
+            <th style="padding: 1rem; text-align: center;">Price</th>
+            <th style="padding: 1rem; text-align: center;">Quantity</th>
+            <th style="padding: 1rem; text-align: center;">Total</th>
+            <th style="padding: 1rem; text-align: center;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in cart.items.all %}
+        <tr style="border-bottom: 1px solid #ddd;">
+            <td style="padding: 1rem;">
+                <a href="{% url 'product_detail' item.product.slug %}" style="text-decoration: none; color: #333; font-weight: bold;">
+                    {{ item.product.name }}
+                </a>
+            </td>
+            <td style="padding: 1rem; text-align: center;">${{ item.product.price }}</td>
+            <td style="padding: 1rem; text-align: center;">
+                <form method="post" action="{% url 'update_cart' item.id %}" style="display: inline;">
+                    {% csrf_token %}
+                    <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.product.stock }}" style="width: 60px; padding: 0.3rem; text-align: center;">
+                    <button type="submit" class="btn" style="padding: 0.3rem 0.8rem; font-size: 0.9rem;">Update</button>
+                </form>
+            </td>
+            <td style="padding: 1rem; text-align: center; font-weight: bold;">${{ item.get_total_price }}</td>
+            <td style="padding: 1rem; text-align: center;">
+                <a href="{% url 'remove_from_cart' item.id %}" class="btn btn-danger" style="padding: 0.5rem 1rem;">Remove</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div style="text-align: right; margin: 2rem 0;">
+    <h2 style="font-size: 1.8rem;">Total: <span class="price">${{ cart.get_total_price }}</span></h2>
+</div>
+
+<div style="text-align: right; margin: 2rem 0;">
+    <a href="{% url 'product_list' %}" class="btn btn-secondary">Continue ecom-appping</a>
+    <a href="{% url 'checkout' %}" class="btn" style="margin-left: 1rem;">Proceed to Checkout</a>
+</div>
+
+{% else %}
+<p style="text-align: center; padding: 3rem; font-size: 1.2rem; color: #666;">Your cart is empty.</p>
+<div style="text-align: center;">
+    <a href="{% url 'product_list' %}" class="btn">Start ecom-appping</a>
+</div>
+{% endif %}
+{% endblock %}

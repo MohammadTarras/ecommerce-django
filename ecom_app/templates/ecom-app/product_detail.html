@@ -1,0 +1,37 @@
+
+<!-- product_detail.html - Place in templates/ecom-app/product_detail.html -->
+{% extends 'ecom-app/base.html' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin: 2rem 0;">
+    <div>
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" style="width: 100%; border-radius: 8px;">
+        {% else %}
+            <div style="width: 100%; height: 400px; background: #ecf0f1; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+                <span style="font-size: 5rem;">📦</span>
+            </div>
+        {% endif %}
+    </div>
+    <div>
+        <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">{{ product.name }}</h1>
+        <p class="price" style="font-size: 2rem; margin-bottom: 1rem;">${{ product.price }}</p>
+        <p style="margin-bottom: 1rem;"><strong>Category:</strong> {{ product.category.name }}</p>
+        <p style="margin-bottom: 1rem;"><strong>Stock:</strong> {{ product.stock }} available</p>
+        <p style="margin-bottom: 2rem; line-height: 1.8;">{{ product.description }}</p>
+        
+        {% if product.stock > 0 %}
+            <form method="post" action="{% url 'add_to_cart' product.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn" style="font-size: 1.1rem;">Add to Cart</button>
+            </form>
+        {% else %}
+            <p style="color: #e74c3c; font-weight: bold;">Out of Stock</p>
+        {% endif %}
+        
+        <a href="{% url 'product_list' %}" class="btn btn-secondary" style="margin-top: 1rem;">Back to Products</a>
+    </div>
+</div>
+{% endblock %}

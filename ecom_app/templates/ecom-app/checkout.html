@@ -1,0 +1,62 @@
+
+<!-- checkout.html - Place in templates/ecom-app/checkout.html -->
+{% extends 'ecom-app/base.html' %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<h1 style="font-size: 2rem; margin-bottom: 1.5rem;">Checkout</h1>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+    <div>
+        <h2 style="margin-bottom: 1rem;">Shipping Information</h2>
+        <form method="post">
+            {% csrf_token %}
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">First Name:</label>
+                <input type="text" name="first_name" required style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Last Name:</label>
+                <input type="text" name="last_name" required style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Email:</label>
+                <input type="email" name="email" required value="{{ user.email }}" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Address:</label>
+                <input type="text" name="address" required style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">City:</label>
+                <input type="text" name="city" required style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Postal Code:</label>
+                <input type="text" name="postal_code" required style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+            <button type="submit" class="btn" style="width: 100%; font-size: 1.1rem;">Place Order</button>
+        </form>
+    </div>
+
+    <div>
+        <h2 style="margin-bottom: 1rem;">Order Summary</h2>
+        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+            {% for item in cart.items.all %}
+            <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ddd;">
+                <div>
+                    <strong>{{ item.product.name }}</strong><br>
+                    <span style="color: #666;">Qty: {{ item.quantity }}</span>
+                </div>
+                <div style="font-weight: bold;">${{ item.get_total_price }}</div>
+            </div>
+            {% endfor %}
+            <div style="display: flex; justify-content: space-between; font-size: 1.3rem; margin-top: 1rem; padding-top: 1rem; border-top: 2px solid #333;">
+                <strong>Total:</strong>
+                <strong class="price">${{ cart.get_total_price }}</strong>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

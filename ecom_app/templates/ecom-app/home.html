@@ -1,0 +1,44 @@
+<!-- home.html - Place in templates/ecom-app/home.html -->
+{% extends 'ecom-app/base.html' %}
+
+{% block title %}Home - E-Commerce Store{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 3rem 0;">
+    <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">Welcome to Our Store</h1>
+    <p style="font-size: 1.2rem; color: #666; margin-bottom: 2rem;">Discover amazing products at great prices</p>
+    <a href="{% url 'product_list' %}" class="btn" style="font-size: 1.1rem;">ecom-app Now</a>
+</div>
+
+<section style="margin: 3rem 0;">
+    <h2 style="font-size: 2rem; margin-bottom: 1.5rem;">Featured Products</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem;">
+        {% for category in categories %}
+        <a href="{% url 'product_list' %}?category={{ category.slug }}" 
+           style="padding: 1rem; background: #ecf0f1; text-align: center; border-radius: 8px; text-decoration: none; color: #333; font-weight: bold; transition: background 0.3s;">
+            {{ category.name }}
+        </a>
+        {% endfor %}
+    </div>
+    <div class="product-grid">
+        {% for product in featured_products %}
+        <div class="product-card">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <div style="height: 200px; background: #ecf0f1; display: flex; align-items: center; justify-content: center; border-radius: 4px;">
+                    <span style="font-size: 3rem;">📦</span>
+                </div>
+            {% endif %}
+            <h3>{{ product.name }}</h3>
+            <p class="price">${{ product.price }}</p>
+            <a href="{% url 'product_detail' product.slug %}" class="btn">View Details</a>
+        </div>
+        {% empty %}
+        <p>No products available yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+
+{% endblock %}

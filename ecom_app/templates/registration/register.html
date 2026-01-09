@@ -1,0 +1,59 @@
+
+<!-- register.html - Place in templates/registration/register.html -->
+{% extends 'ecom-app/base.html' %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 3rem auto;">
+    <h1 style="font-size: 2rem; margin-bottom: 1.5rem; text-align: center;">Create an Account</h1>
+    
+    <form method="post" style="background: #f8f9fa; padding: 2rem; border-radius: 8px;">
+        {% csrf_token %}
+        
+        {% if form.errors %}
+            <div class="alert alert-error" style="margin-bottom: 1rem;">
+                {% for field, errors in form.errors.items %}
+                    {% for error in errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        <div style="margin-bottom: 1rem;">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">{{ form.username.label }}</label>
+            {{ form.username }}
+            <small style="color: #666; display: block; margin-top: 0.3rem;">{{ form.username.help_text }}</small>
+        </div>
+        
+        <div style="margin-bottom: 1rem;">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">{{ form.password1.label }}</label>
+            {{ form.password1 }}
+            <small style="color: #666; display: block; margin-top: 0.3rem;">{{ form.password1.help_text }}</small>
+        </div>
+        
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">{{ form.password2.label }}</label>
+            {{ form.password2 }}
+            <small style="color: #666; display: block; margin-top: 0.3rem;">{{ form.password2.help_text }}</small>
+        </div>
+        
+        <button type="submit" class="btn" style="width: 100%; font-size: 1.1rem;">Register</button>
+    </form>
+    
+    <p style="text-align: center; margin-top: 1.5rem;">
+        Already have an account? <a href="{% url 'login' %}" style="color: #3498db;">Login here</a>
+    </p>
+</div>
+
+<style>
+    input[type="text"], input[type="password"] {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 1rem;
+    }
+</style>
+{% endblock %}

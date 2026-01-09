@@ -1,0 +1,40 @@
+
+
+<!-- login.html - Place in templates/registration/login.html -->
+{% extends 'ecom-app/base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 3rem auto;">
+    <h1 style="font-size: 2rem; margin-bottom: 1.5rem; text-align: center;">Login</h1>
+    
+    <form method="post" style="background: #f8f9fa; padding: 2rem; border-radius: 8px;">
+        {% csrf_token %}
+        
+        {% if form.errors %}
+            <div class="alert alert-error" style="margin-bottom: 1rem;">
+                <p>Invalid username or password. Please try again.</p>
+            </div>
+        {% endif %}
+        
+        <div style="margin-bottom: 1rem;">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Username:</label>
+            <input type="text" name="username" required style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px;">
+        </div>
+        
+        <div style="margin-bottom: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Password:</label>
+            <input type="password" name="password" required style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px;">
+        </div>
+        
+        <button type="submit" class="btn" style="width: 100%; font-size: 1.1rem;">Login</button>
+        
+        <input type="hidden" name="next" value="{{ next }}">
+    </form>
+    
+    <p style="text-align: center; margin-top: 1.5rem;">
+        Don't have an account? <a href="{% url 'register' %}" style="color: #3498db;">Register here</a>
+    </p>
+</div>
+{% endblock %}

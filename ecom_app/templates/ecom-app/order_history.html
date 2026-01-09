@@ -1,0 +1,45 @@
+
+<!-- order_history.html - Place in templates/ecom-app/order_history.html -->
+{% extends 'ecom-app/base.html' %}
+
+{% block title %}Order History{% endblock %}
+
+{% block content %}
+<h1 style="font-size: 2rem; margin-bottom: 1.5rem;">Order History</h1>
+
+{% if orders %}
+<table style="width: 100%; border-collapse: collapse; margin: 2rem 0;">
+    <thead>
+        <tr style="background: #ecf0f1;">
+            <th style="padding: 1rem; text-align: left;">Order #</th>
+            <th style="padding: 1rem; text-align: center;">Date</th>
+            <th style="padding: 1rem; text-align: center;">Status</th>
+            <th style="padding: 1rem; text-align: center;">Total</th>
+            <th style="padding: 1rem; text-align: center;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr style="border-bottom: 1px solid #ddd;">
+            <td style="padding: 1rem;">#{{ order.id }}</td>
+            <td style="padding: 1rem; text-align: center;">{{ order.created|date:"M d, Y" }}</td>
+            <td style="padding: 1rem; text-align: center;">
+                <span style="padding: 0.3rem 0.8rem; background: #3498db; color: white; border-radius: 4px; font-size: 0.9rem;">
+                    {{ order.get_status_display }}
+                </span>
+            </td>
+            <td style="padding: 1rem; text-align: center; font-weight: bold;">${{ order.total_price }}</td>
+            <td style="padding: 1rem; text-align: center;">
+                <a href="{% url 'order_detail' order.id %}" class="btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">View Details</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div style="text-align: center; padding: 3rem;">
+    <p style="font-size: 1.2rem; color: #666; margin-bottom: 2rem;">You haven't placed any orders yet.</p>
+    <a href="{% url 'product_list' %}" class="btn">Start ecom-appping</a>
+</div>
+{% endif %}
+{% endblock %}

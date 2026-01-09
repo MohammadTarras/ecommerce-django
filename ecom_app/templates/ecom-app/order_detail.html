@@ -1,0 +1,54 @@
+<!-- order_detail.html - Place in templates/ecom-app/order_detail.html -->
+{% extends 'ecom-app/base.html' %}
+
+{% block title %}Order #{{ order.id }}{% endblock %}
+
+{% block content %}
+<h1 style="font-size: 2rem; margin-bottom: 1.5rem;">Order #{{ order.id }}</h1>
+
+<div style="background: #f8f9fa; padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+        <div>
+            <h3 style="margin-bottom: 1rem;">Order Information</h3>
+            <p><strong>Order Date:</strong> {{ order.created|date:"F d, Y" }}</p>
+            <p><strong>Status:</strong> <span style="color: #3498db; font-weight: bold;">{{ order.get_status_display }}</span></p>
+            <p><strong>Total:</strong> <span class="price">${{ order.total_price }}</span></p>
+        </div>
+        <div>
+            <h3 style="margin-bottom: 1rem;">Shipping Address</h3>
+            <p>{{ order.first_name }} {{ order.last_name }}</p>
+            <p>{{ order.address }}</p>
+            <p>{{ order.city }}, {{ order.postal_code }}</p>
+            <p>{{ order.email }}</p>
+        </div>
+    </div>
+</div>
+
+<h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Order Items</h2>
+<table style="width: 100%; border-collapse: collapse; margin: 2rem 0;">
+    <thead>
+        <tr style="background: #ecf0f1;">
+            <th style="padding: 1rem; text-align: left;">Product</th>
+            <th style="padding: 1rem; text-align: center;">Price</th>
+            <th style="padding: 1rem; text-align: center;">Quantity</th>
+            <th style="padding: 1rem; text-align: right;">Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in order.items.all %}
+        <tr style="border-bottom: 1px solid #ddd;">
+            <td style="padding: 1rem;">{{ item.product.name }}</td>
+            <td style="padding: 1rem; text-align: center;">${{ item.price }}</td>
+            <td style="padding: 1rem; text-align: center;">{{ item.quantity }}</td>
+            <td style="padding: 1rem; text-align: right; font-weight: bold;">${{ item.get_total_price }}</td>
+        </tr>
+        {% endfor %}
+        <tr style="background: #f8f9fa;">
+            <td colspan="3" style="padding: 1rem; text-align: right; font-size: 1.2rem;"><strong>Total:</strong></td>
+            <td style="padding: 1rem; text-align: right; font-size: 1.2rem;"><strong class="price">${{ order.total_price }}</strong></td>
+        </tr>
+    </tbody>
+</table>
+
+<a href="{% url 'order_history' %}" class="btn btn-secondary">Back to Orders</a>
+{% endblock %}
