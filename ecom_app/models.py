@@ -6,6 +6,7 @@
 from django.db import models
 from django.contrib.auth.models import User
 from django.urls import reverse
+import base64
 
 class Category(models.Model):
     name = models.CharField(max_length=200)
@@ -23,7 +24,9 @@ class Product(models.Model):
     slug = models.SlugField(unique=True)
     description = models.TextField()
     price = models.DecimalField(max_digits=10, decimal_places=2)
-    image = models.ImageField(upload_to='products/', blank=True)
+    # Store image as binary data in database
+    image_data = models.BinaryField(blank=True, null=True)
+    image_mime_type = models.CharField(max_length=50, blank=True, default='image/jpeg')
     stock = models.IntegerField(default=0)
     available = models.BooleanField(default=True)
     created = models.DateTimeField(auto_now_add=True)
@@ -37,7 +40,19 @@ class Product(models.Model):
     
     def get_absolute_url(self):
         return reverse('product_detail', args=[self.slug])
-
+    
+    def get_image_base64(self):
+        """Return base64 encoded image for display in templates"""
+        if self.image_data:
+            encoded = base64.b64encode(self.image_data).decode('utf-8')
+            return f"data:{self.image_mime_type};base64,{encoded}"
+        return None
+    
+    def save_image_from_file(self, image_file):
+        """Save an uploaded image file to the database"""
+        if image_file:
+            self.image_data = image_file.read()
+            self.image_mime_type = image_file.content_type or 'image/jpeg'
 class Cart(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, null=True, blank=True)
     session_key = models.CharField(max_length=40, null=True, blank=True)

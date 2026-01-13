@@ -1,5 +1,3 @@
-
-<!-- product_detail.html - Place in templates/ecom-app/product_detail.html -->
 {% extends 'ecom-app/base.html' %}
 
 {% block title %}{{ product.name }}{% endblock %}
@@ -7,8 +5,12 @@
 {% block content %}
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin: 2rem 0;">
     <div>
-        {% if product.image %}
-            <img src="{{ product.image.url }}" alt="{{ product.name }}" style="width: 100%; border-radius: 8px;">
+        {% if product.image_data %}
+            <!-- Option 1: Using base64 encoding (easier, single request) -->
+            <img src="{{ product.get_image_base64 }}" alt="{{ product.name }}" style="width: 100%; border-radius: 8px;">
+            
+            <!-- Option 2: Using separate image endpoint (better for caching) -->
+            <!-- <img src="{% url 'product_image' product.id %}" alt="{{ product.name }}" style="width: 100%; border-radius: 8px;"> -->
         {% else %}
             <div style="width: 100%; height: 400px; background: #ecf0f1; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
                 <span style="font-size: 5rem;">📦</span>

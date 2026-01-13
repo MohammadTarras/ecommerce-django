@@ -18,4 +18,5 @@ urlpatterns = [
     path('login/', auth_views.LoginView.as_view(), name='login'),
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
     path("live-search/", views.live_product_search, name="live_product_search"),
+     path('product-image/<int:product_id>/', views.product_image, name='product_image'),
 ]

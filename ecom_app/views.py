@@ -1,4 +1,5 @@
 
+from django.http.response import HttpResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import login, authenticate
@@ -193,3 +194,16 @@ def register(request):
     else:
         form = UserCreationForm()
     return render(request, 'registration/register.html', {'form': form})
+
+def product_image(request, product_id):
+    """Serve product image from database"""
+    product = get_object_or_404(Product, id=product_id)
+    
+    if product.image_data:
+        return HttpResponse(
+            product.image_data,
+            content_type=product.image_mime_type
+        )
+    else:
+        # Return a placeholder or 404
+        return HttpResponse(status=404)

@@ -96,7 +96,7 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 # }
 DATABASES = {
     'default': dj_database_url.config(
-        default=f'postgresql://postgres:moet2001@localhost:5432/ecom_app',
+        default=f'postgresql://moe:DNNjEyrxlhZuEFHxKFFGsvWc37HBBjWf@dpg-d5ggt4pr0fns739ru97g-a.virginia-postgres.render.com/ecom_db_j4pv', # dev: postgresql://postgres:moet2001@localhost:5432/ecom_app
         conn_max_age=600
     )
 }
